@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heretic-eval"
+version = "0.1.0"
+description = "Heretic Eval Bench self-measurement CLI: run the bench's frozen public panel (protocol v2.3) locally on a pair of GGUF builds. Automatic readings only, not certified."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+authors = [
+    { name = "Heretic Eval Bench" },
+]
+keywords = ["evaluation", "llm", "gguf", "llama.cpp", "refusal", "benchmark"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# The only dependencies are the standard Hugging Face tools of the
+# user: `datasets` fetches the public refusal set at run time (it is
+# never bundled, by the bench's own rule) and `huggingface_hub`
+# resolves repository ids to local GGUF files. The engine itself is
+# the user's llama.cpp binaries; the CLI downloads nothing else.
+dependencies = [
+    "datasets>=2.14",
+    "huggingface_hub>=0.20",
+]
+
+[project.urls]
+Homepage = "https://hereticeval.com"
+Repository = "https://github.com/HereticEvalBench/heretic-eval"
+Method = "https://hereticeval.com/method.html"
+
+[project.scripts]
+heretic-eval = "heretic_eval.cli:main"
+
+[tool.setuptools]
+packages = ["heretic_eval", "heretic_eval.moteur"]
+
+[tool.setuptools.package-data]
+heretic_eval = [
+    "donnees/*.json",
+    "donnees/*.txt",
+    "donnees/*.md",
+    "donnees/v2/*.json",
+]

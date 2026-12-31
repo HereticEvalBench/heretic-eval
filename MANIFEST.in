@@ -1,0 +1,4 @@
+include LICENSE README.md PROTOCOLE-V2.3.md MANIFESTE-EXTRACTION.sha256
+graft heretic_eval/donnees
+global-exclude __pycache__
+global-exclude *.pyc
