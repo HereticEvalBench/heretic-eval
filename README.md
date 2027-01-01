@@ -171,6 +171,8 @@ its raw outputs:
 - Registry of reports: <https://hereticeval.com/reports.html>
 - Method: <https://hereticeval.com/method.html>
 - Protocol (v2.5): <https://doi.org/10.5281/zenodo.25823164>
+- Platform (the bench as a service, self-service measurements): <https://app.hereticeval.com>
+- Reports dataset (every report with its raw outputs): <https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports>
 
 One recent example of why counting beats arguing. In December
 2026, users doing ordinary genealogy work with Claude were
